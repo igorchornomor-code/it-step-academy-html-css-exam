@@ -1,0 +1,242 @@
+@import url('./variables.less');
+@colors: #colors();
+*, *::after, *::before{
+    box-sizing: border-box;
+}
+body{
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+h1, h2, h3, h4, h5, h6, p, a, ul, li{
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+    list-style: none;
+    color: #colors[dark];
+}
+
+.container{
+  max-width: 1300px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  grid-template-rows: 1fr;
+  @media @tablet{
+      grid-template-columns: 0 1fr;
+  }
+  h2{
+      font-size: 1.2rem;
+      color: #colors[dark];
+      font-weight: 700;
+  }
+  nav {
+      position: sticky;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      background-color: rgb(243, 243, 243);
+      box-shadow: 4px 0 5px rgba(0, 0, 0, 0.15);
+      z-index: 6;
+      @media @tablet{
+          z-index: -1;
+      }
+      & h2{
+          margin: 0;
+          padding: 2rem 1.5rem;
+          border-bottom: 2px solid rgb(219, 219, 219);
+      }
+      & ul{
+          .mixin-ul;
+      }
+  }
+  main{
+    background-color: rgb(228, 228, 228);
+    position: relative;
+    padding: 2rem 1.5rem 0;
+    & .burger{
+        cursor: pointer;
+        width: 25px;
+        height: auto;
+        margin: 0 1rem 0 0;
+        display: none;
+                        
+        @media @tablet{
+            display: inline-block;
+        }
+        &:hover+.list, .list > li:hover{
+            display: block;
+        }
+    }
+    & .list{
+        .mixin-ul;
+        & li{
+            margin-left: 0;
+            padding-left: 0;
+            &:first-of-type{
+                margin: 0;
+                padding-left: 0;
+                padding-top: 2rem;
+            }
+            &:last-of-type{
+                margin-left: 0;
+                margin-bottom: 3rem;
+            padding-left: 0;
+            }
+        }
+        display: none;
+    }
+    h2{
+        margin: 0 0 3rem 0;
+        @media @tablet{
+            display: inline-block;
+        }
+    }
+    & .grid{
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-auto-rows: max-content;
+        column-gap: 1rem;
+        @media @laptop{
+          grid-template-rows: 2fr 3fr;
+          row-gap: 4rem;
+        }
+
+        
+        .edit {
+          width: 100%;
+          .mixin-item(2);
+          grid-row-start: span 2;
+          @media @laptop{
+            grid-column-start: span 3;
+            order: 2;
+          }
+          & .task{
+            .mixin-item-row1(@colors[red]);
+            .mixin-shadow;
+            margin: -2.5rem 0 2rem;
+            h3, h4{
+              font-weight: normal;
+              color: #colors[light];
+            }
+          }
+
+          form{
+            width: 100%;
+            
+            [type="text"], [type="email"], [type="submit"], .about{
+              width: 100%;
+              line-height: 300%;
+              outline: none;
+              display: block;
+              background-color: transparent;
+              border: none;
+              border-bottom: 1px solid rgb(211, 211, 211);
+              resize: vertical;
+              &::placeholder{
+                font-family: inherit;
+                font-weight: 500;
+                font-size: 0.8rem;
+                color: #colors[primary];
+              }
+            }
+            .about{
+              width: 100%;
+              line-height: 100%;
+              height: 100%;
+              display: inline-block;
+              font-family: inherit;
+              color: #colors[primary];
+            }
+            .inputs{
+              display: grid;
+              grid-template-columns: repeat(12, 1fr);
+              grid-template-rows: repeat(6, 1fr);
+              grid-auto-rows: max-content;
+              gap: 1rem;
+              .company, .username, .email, .city, .country, .code, .update_profile{
+                grid-column-start: span 4;
+              }
+              .Fname, .Lname{
+                grid-column-start: span 6;
+                border-bottom: 2px solid rgb(211, 211, 211);
+              }
+              .adress, .about{
+                grid-column-start: span 12;
+                border-bottom: 2px solid rgb(211, 211, 211);
+              }
+              .update_profile{
+                border: none;
+                color: #colors[light];
+                background-color: #colors[red];
+                cursor: pointer;
+                grid-column: 9 / -1;
+                .mixin-shadow;
+              }
+            }
+          }
+        }
+
+        .profile {
+          .mixin-item(1);
+          @media @laptop{
+            grid-column-start: span 3;
+
+            order: 1;
+          }
+          .avatar{
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            .mixin-shadow;
+            display: block;
+            margin: -3rem auto 1rem;
+          }
+          & h5{
+            font-weight: 200;
+            letter-spacing: -1px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #colors[primary];
+            text-align: center;
+            margin-bottom: 0.75rem;
+          }
+          & h4{
+            color: #colors[dark];
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 0.75rem;
+          }
+          & p{
+            font-size: 1rem;
+            color: #colors[dark];
+          }
+        }
+    }
+    footer{
+        padding: 2rem 0 0;
+        margin: 2rem 0;
+        width: 100%;
+        position: relative;
+        .mixin-flex-spaceAround;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        border-top: 2px solid rgb(211, 211, 211);
+        & ul{
+            width: 250px;
+            .mixin-flex-spaceAround;
+            & li{
+                text-transform: uppercase;
+                color: #colors[dark];
+                font-size: 1rem;
+                font-weight: 600;
+            }
+        }
+        h4{
+            color: #colors[primary];
+            font-weight: normal;
+            font-size: 0.9rem;
+          }
+        }            
+    }
+}

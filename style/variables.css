@@ -1,0 +1,71 @@
+.mixin-shadow {
+  border-top: 1px solid #d3d3d3;
+  border-left: 1px solid #d3d3d3;
+  box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.2);
+}
+.mixin-flex {
+  position: relative;
+  display: flex;
+  align-items: center;
+  column-gap: 0.5rem;
+  margin: 1rem 0 0;
+}
+.mixin-flex img {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  position: static;
+  background-color: transparent;
+  margin: 0;
+  box-shadow: none;
+  border: none;
+}
+.mixin-flex p {
+  color: #777777;
+  font-size: 0.7rem;
+}
+.mixin-flex-spaceAround {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+.mixin-ul li {
+  margin: 0 0.5rem;
+  padding: 1rem;
+  transition: 0.2s;
+}
+.mixin-ul li:first-of-type {
+  margin: 1rem 0.5rem 0;
+}
+.mixin-ul li:hover {
+  background-color: #c5114d;
+}
+.mixin-ul li:hover p {
+  color: #eee;
+}
+.mixin-ul li img {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+.mixin-ul li a {
+  display: flex;
+  align-items: center;
+  column-gap: 0.6rem;
+}
+.mixin-ul li a p {
+  transition: 0.2s;
+  display: block;
+}
+.mixin-ul li:nth-child(1) .img_white,
+.mixin-ul li:nth-child(2) .img_white {
+  display: none;
+}
+.mixin-ul li:nth-child(1):hover .img_white,
+.mixin-ul li:nth-child(2):hover .img_white {
+  display: block;
+}
+.mixin-ul li:nth-child(1):hover .img_gray,
+.mixin-ul li:nth-child(2):hover .img_gray {
+  display: none;
+}
